@@ -1,0 +1,45 @@
+/* ============================================================
+ * AI 双语翻译 - 翻译结果样式
+ * 设计原则：轻量、通透、不喧宾夺主
+ * 继承页面原生颜色，靠 opacity 和微弱边框区分译文
+ * ============================================================ */
+
+.ai-translate-result {
+  /* 继承页面文字颜色，降低醒目度 */
+  color: inherit;
+  opacity: 0.72;
+
+  /* 极淡的半透明背景，任何主题都自然 */
+  background: rgba(128, 128, 128, 0.05);
+
+  /* 细而淡的左边框作为译文标识 */
+  border-left: 2px solid rgba(128, 128, 128, 0.25);
+
+  padding: 6px 12px;
+  margin: 4px 0 8px 0;
+  font-size: 0.92em;
+  line-height: 1.7;
+  border-radius: 0 4px 4px 0;
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  transition: opacity 0.3s ease;
+  position: relative;
+}
+
+/* 悬停时稍微提高可见度 */
+.ai-translate-result:hover {
+  opacity: 0.88;
+  background: rgba(128, 128, 128, 0.08);
+}
+
+/* li 内部的翻译不需要额外 margin */
+li > .ai-translate-result {
+  margin: 4px 0 0 0;
+}
+
+/* 表格内翻译紧凑显示 */
+td > .ai-translate-result,
+th > .ai-translate-result {
+  margin: 3px 0 0 0;
+  padding: 4px 8px;
+  font-size: 0.88em;
+}

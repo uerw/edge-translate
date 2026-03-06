@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>AI 双语翻译 - 设置</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      background: #f3f4f6;
+      color: #1f2937;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    label .hint {
+      font-weight: 400;
+      color: #9ca3af;
+      font-size: 12px;
+      margin-left: 4px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: "Cascadia Code", "Fira Code", monospace;
+      transition: border-color 0.2s;
+      background: #fafafa;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #6366f1;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+      font-family: inherit;
+      line-height: 1.6;
+    }
+
+    .preset-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .preset-btn {
+      padding: 5px 12px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 6px;
+      background: white;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+      color: #4b5563;
+    }
+
+    .preset-btn:hover {
+      border-color: #6366f1;
+      color: #6366f1;
+      background: #f5f3ff;
+    }
+
+    .preset-btn-tencent {
+      border-color: #3b82f6;
+      color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .preset-btn-tencent:hover {
+      border-color: #2563eb;
+      color: #1d4ed8;
+      background: #dbeafe;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: #6366f1;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #4f46e5;
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #374151;
+    }
+
+    .btn-secondary:hover {
+      background: #d1d5db;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Toast 消息 */
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      color: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transform: translateX(120%);
+      transition: transform 0.3s ease;
+      z-index: 9999;
+    }
+
+    .toast.show {
+      transform: translateX(0);
+    }
+
+    .toast.success {
+      background: #22c55e;
+    }
+
+    .toast.error {
+      background: #ef4444;
+    }
+
+    .toast.info {
+      background: #6366f1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🌐 AI 双语翻译 设置</h1>
+      <p>配置你的 AI API 连接信息</p>
+    </div>
+
+    <!-- API 连接配置 -->
+    <div class="card">
+      <div class="card-title">🔗 API 连接</div>
+
+      <div style="margin-bottom: 14px;">
+        <label style="margin-bottom: 8px;">快速预设</label>
+        <div class="preset-buttons">
+          <button class="preset-btn" data-url="https://api.openai.com" data-model="gpt-4o-mini">OpenAI</button>
+          <button class="preset-btn" data-url="https://api.deepseek.com" data-model="deepseek-chat">DeepSeek</button>
+          <button class="preset-btn" data-url="https://dashscope.aliyuncs.com/compatible-mode" data-model="qwen-plus">通义千问</button>
+          <button class="preset-btn" data-url="https://api.moonshot.cn" data-model="moonshot-v1-8k">Kimi</button>
+          <button class="preset-btn" data-url="https://open.bigmodel.cn/api/paas" data-model="glm-4-flash">智谱 GLM</button>
+          <button class="preset-btn" data-url="http://localhost:11434" data-model="llama3">Ollama 本地</button>
+          <button class="preset-btn preset-btn-tencent" data-provider="tencent" data-model="hunyuan-translation">混元翻译</button>
+        </div>
+      </div>
+
+      <!-- 模式提示 -->
+      <div id="modeIndicator" style="margin-bottom: 14px; padding: 8px 12px; border-radius: 6px; font-size: 12px; display: none;"></div>
+
+      <!-- OpenAI 兼容模式字段 -->
+      <div id="openaiFields">
+        <div class="form-group">
+          <label>API Base URL <span class="hint">不含 /v1/chat/completions</span></label>
+          <input type="text" id="apiBaseUrl" placeholder="https://api.openai.com">
+        </div>
+
+        <div class="form-group">
+          <label>API Key</label>
+          <input type="password" id="apiKey" placeholder="sk-...">
+        </div>
+
+        <div class="form-group">
+          <label>模型名称</label>
+          <input type="text" id="modelName" placeholder="gpt-4o-mini">
+        </div>
+      </div>
+
+      <!-- 腾讯原生模式字段 -->
+      <div id="tencentFields" style="display: none;">
+        <div class="form-group">
+          <label>SecretId <span class="hint">腾讯云 API 密钥</span></label>
+          <input type="text" id="tencentSecretId" placeholder="输入您的 SecretId">
+        </div>
+
+        <div class="form-group">
+          <label>SecretKey</label>
+          <input type="password" id="tencentSecretKey" placeholder="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx">
+        </div>
+
+        <div class="form-group">
+          <label>模型名称</label>
+          <input type="text" id="tencentModelName" placeholder="hunyuan-translation" value="hunyuan-translation">
+        </div>
+
+        <p style="font-size: 12px; color: #6b7280; margin-top: 4px;">
+          密钥可在 <a href="https://console.cloud.tencent.com/cam/capi" target="_blank" style="color: #6366f1;">console.cloud.tencent.com/cam/capi</a> 获取
+        </p>
+      </div>
+    </div>
+
+    <!-- 翻译提示词 -->
+    <div class="card">
+      <div class="card-title">📝 自定义提示词 <span style="font-size: 12px; font-weight: 400; color: #9ca3af;">（可选）</span></div>
+
+      <div class="form-group">
+        <label>系统提示词 <span class="hint">留空使用默认提示词</span></label>
+        <textarea id="customPrompt" placeholder="留空则使用内置的翻译提示词。&#10;&#10;你可以自定义翻译风格，例如：&#10;- 使用更口语化的中文&#10;- 保留专业术语的英文原文&#10;- 翻译时添加注释说明"></textarea>
+      </div>
+    </div>
+
+    <!-- 操作按钮 -->
+    <div class="btn-row">
+      <button class="btn btn-secondary" id="testBtn">🧪 测试连接</button>
+      <button class="btn btn-primary" id="saveBtn">💾 保存设置</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>
